@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+All Seasons Contracting, Yakima and Ellensburg WA. Spec demo by Foresight Productions.
+Idea: their trade is a picture made of small stones, so the screen is a bed of sand and the visitor's thumb lays it, in true herringbone, until a finished terrace is there with its fire going. Then the same stones are laid once more and it is evening.
+Motion verb: lay.
+Signature moment: the pavers close in on one gap from every side, and the last stones to drop in are the fire.
+Material: their own drone photo of a terrace (2048 wide) and their own dusk photo, kept at its true 800 pixels, with plain pavers carrying its colors out to the edge of the screen.
+Helps the business: turns "how much for a patio" into a request that already says what, how big, which color and which valley, and sends it to the right one of two phone numbers.
+Fonts: Josefin Slab for headings, a slab for people who lay slabs. Mukta Vaani for reading.
+Color strategy: full palette, all of it paver colors. Sand, charcoal border, red blend, buff, gray, then dusk with one lamp amber that only marks the way to ask.
+Palette, OKLCH: ink .24 .014 265 / charcoal .355 .012 262 / concrete .925 .006 80 / sand .79 .042 78 / red .42 .095 32 / buff .80 .05 62 / gray .68 .012 255 / dusk .245 .04 275 / lamp .81 .13 70.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Seasons Contracting | Pavers, Patios and Walls, Yakima and Ellensburg</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="Paver patios, driveways, walkways and retaining walls in the Yakima and Kittitas Valleys since 1994. Size up your project, then ask for a free estimate.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#3a3d43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="All Seasons Contracting">
+<meta property="og:title" content="All Seasons Contracting. Laid one stone at a time.">
+<meta property="og:description" content="Paver patios, driveways, walkways and walls for Yakima and Ellensburg since 1994. Free estimates.">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-allseasons/">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-allseasons/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paver terrace with a lit fire pit, just laid, one stone at a time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All Seasons Contracting. Laid one stone at a time.">
+<meta name="twitter:description" content="Paver patios, driveways, walkways and walls for Yakima and Ellensburg since 1994. Free estimates.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-allseasons/assets/og.jpg">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion:reduce)').matches?'':' cine')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@700&amp;family=Mukta+Vaani:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/page.css">
+<style>
+/* the laying. a finished still page first, the film on top */
+#top{position:relative;padding-top:var(--navh);background:var(--sand)}
+.stage{position:relative;overflow:clip;background:var(--sand) url(assets/sand.webp) 0 0/320px}
+h1{font-size:clamp(2.9rem,min(8.5vw,15.2svh),10rem);line-height:.92;letter-spacing:-.04em;padding:clamp(22px,3.4vw,52px) var(--gut) clamp(20px,3vw,44px);max-width:9.6em}
+h1 span{display:block}
+.pic img{width:100%}
+html:not(.cine) #eve{display:block;background:var(--dusk)}html:not(.cine) #eve img{max-width:800px}
+.panel{background:var(--char);color:var(--pale);padding:26px var(--gut) 32px;--w:22em}
+.panel p{max-width:var(--w);font-size:1.1875rem;line-height:1.42}
+.panel .act{margin-top:16px}
+.night{background:var(--dusk);color:var(--pale);padding:34px var(--gut) 40px}
+.night h2{font-size:clamp(3rem,7.4vw,8.4rem);line-height:.9;letter-spacing:-.04em}
+.night p{margin-top:.9em;max-width:24em;line-height:1.45}
+#lay{display:none}
+.cine #top{height:335svh}
+.cine .stage{position:sticky;top:var(--navh);height:calc(100svh - var(--navh));min-height:480px}
+.cine .pic{display:none}
+.cine h1{position:relative;z-index:1}
+.cine #lay{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.cine .panel,.cine .night{position:absolute;z-index:3;background:none;left:0;bottom:0;padding-bottom:clamp(22px,3.4vh,40px);padding-top:0}
+.cine .panel p{font-size:clamp(1.125rem,1.35vw,1.4rem);--w:19.5em}
+.cine .night{visibility:hidden;opacity:0;bottom:auto;top:50%;transform:translateY(-54%);width:max(44vw,100vw - 800px);padding-right:24px}
+.cine .night h2{font-size:min(9.2vw,20svh)}
+@media (max-aspect-ratio:1/1){
+ h1{font-size:12.6vw}
+ @media (min-width:600px){h1{font-size:9.3vw;max-width:none}}
+ .cine .panel{right:0;bottom:auto;top:var(--py,70%);padding-top:18px}
+ .cine .panel p{--w:none;font-size:clamp(1.0625rem,2.4vw,1.5rem)}
+ .cine .panel .act{margin-top:12px}
+ .cine .night{right:0;width:auto;bottom:auto;top:var(--py,70%);transform:none;padding-top:20px}
+ .cine .night h2{font-size:clamp(2.7rem,12.6vw,6.6rem)}
+ .cine .night p{margin-top:.6em;max-width:none}
+ @media (min-width:600px){.cine .night h2{font-size:10.6vw}}
+}
+
+/* size it up */
+#plan{padding:clamp(54px,7vw,112px) var(--gut) clamp(54px,7vw,104px)}
+#plan>p{margin-top:.8em;max-width:38em}
+.kit{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(26px,4.4vw,72px);margin-top:clamp(24px,3vw,46px);align-items:start}
+fieldset{border:0;padding:0;min-width:0}
+fieldset+fieldset,.dims{margin-top:22px}
+legend,.dims label span{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.set{display:flex;flex-wrap:wrap;gap:5px}
+.set label{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 .85em;border-radius:3px;background:var(--pale);box-shadow:inset 0 0 0 1px oklch(.24 .014 265/.35);font-weight:500;cursor:pointer;transition:background-color .18s,color .18s}
+.set input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.set label:has(:checked){background:var(--char);color:var(--pale)}
+.set label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.sw{width:34px;height:17px;border-radius:2px;box-shadow:0 0 0 1px oklch(.965 .006 80/.7)}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dims label span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:0}
+.dims b{font:700 1.75rem/1 var(--h);white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:oklch(.24 .014 265/.55)}
+input[type=range]::-moz-range-track{height:8px;border-radius:2px;background:oklch(.24 .014 265/.55)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:26px;margin-top:-9px;border:0;border-radius:3px;background:var(--red);box-shadow:inset 0 1px 0 oklch(.62 .1 32),inset 0 -3px 0 oklch(.32 .08 32)}
+input[type=range]::-moz-range-thumb{width:44px;height:26px;border:0;border-radius:3px;background:var(--red)}
+.table{display:grid;grid-template-columns:1.35fr 1fr;background:var(--char);gap:6px;padding:6px}
+.table canvas{display:block;width:100%;height:clamp(230px,30vw,430px);background:var(--sand)}
+.table figure{position:relative;min-width:0;margin:0}
+.table picture,.table figure img{display:block;width:100%;height:100%;object-fit:cover}
+.table figure{height:clamp(230px,30vw,430px)}
+.tell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:20px}
+.tell p{flex:1 1 17em;max-width:34em}
+.tell strong{display:block;font:700 clamp(1.65rem,2.7vw,2.6rem)/1.05 var(--h);letter-spacing:-.02em;margin-bottom:.25em}
+html:not(.js) .table{grid-template-columns:1fr}html:not(.js) #kit,html:not(.js) .table canvas{display:none}
+@media (max-width:900px){.kit{grid-template-columns:1fr}.kit>*{min-width:0}.tell .btn{width:100%}.set label{padding:0 .7em}}
+@media (max-width:600px){.table canvas,.table figure{height:218px}.set label{min-height:48px;padding:0 .3em;font-size:1.0625rem}}
+
+/* the work, interlocked */
+#work{background:var(--char);color:var(--pale);padding:clamp(50px,6.4vw,100px) 0 0}
+#work h2{padding:0 var(--gut);max-width:14em}
+.lock{display:grid;gap:5px;padding:5px;margin-top:clamp(22px,3vw,44px);grid-template-columns:repeat(8,1fr);grid-auto-rows:calc((100vw - 45px)/8)}
+.lock a{display:block;overflow:hidden;border-radius:2px;color:var(--pale)}
+.lock :focus-visible{outline:4px solid var(--lamp);outline-offset:-4px}
+.lock picture,.lock img{display:block;width:100%;height:100%;object-fit:cover}
+.lock .n{display:flex;align-items:flex-end;padding:clamp(10px,1.3vw,20px);font:700 clamp(1.35rem,2.7vw,2.9rem)/.95 var(--h);letter-spacing:-.025em;text-decoration:none;box-shadow:inset 0 1px 0 oklch(.97 .006 80/.3),inset 0 -3px 0 oklch(.2 .01 262/.35)}
+.r{background:var(--red)}.b{background:var(--buff);color:var(--ink)!important}.g{background:var(--gray);color:var(--ink)!important}.s{background:var(--sand);color:var(--ink)!important}
+@media (hover:hover){.lock a img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.lock a:hover img{transform:scale(1.05)}.lock .n:hover{text-decoration:underline}}
+.lock>*{grid-area:var(--d)}
+@media (max-width:768px){.lock{grid-template-columns:repeat(4,1fr);grid-auto-rows:calc((100vw - 25px)/4)}.lock>*{grid-area:var(--m)}}
+
+/* who */
+#who{background:var(--red);color:var(--pale);padding:clamp(54px,7vw,112px) var(--gut)}
+#who ::selection{background:var(--pale)}
+.who{display:grid;grid-template-columns:5fr 7fr;gap:clamp(26px,5vw,90px);margin-top:clamp(26px,3.4vw,54px)}
+.rod{display:flex;gap:20px;align-items:flex-end;align-self:start}
+.rod img{width:153px;height:213px;flex:none;border-radius:2px}
+.who dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.who dt,.who dd{padding:13px 0;border-bottom:1px solid oklch(.965 .006 80/.35)}
+.who dt{padding-right:clamp(18px,3vw,46px);font:700 clamp(1.5rem,2.5vw,2.4rem)/1.1 var(--h);letter-spacing:-.02em}
+.who dd{align-content:center;line-height:1.45}
+#who .go{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;font-weight:600}
+#who :focus-visible{outline-color:var(--lamp)}
+@media (max-width:900px){.who{grid-template-columns:1fr}}
+
+#ask{padding:clamp(50px,6.4vw,100px) var(--gut);display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(26px,5vw,90px)}
+@media (max-width:900px){#ask{grid-template-columns:1fr}}
+
+/* the end answers the start: one gap left */
+#estimate{background:var(--dusk);color:var(--pale);position:relative;padding:0 var(--gut) clamp(40px,5vw,80px)}
+.eve{display:grid;grid-template-columns:minmax(0,800px) minmax(0,1fr);gap:clamp(26px,4vw,64px);margin:0 calc(var(--gut)*-1);align-items:center}
+.eve picture img{width:100%}
+.eve h2{font-size:clamp(3rem,6.2vw,6.8rem);line-height:.92;letter-spacing:-.04em;padding-right:var(--gut)}
+.eve p{margin-top:18px;max-width:24em;padding-right:var(--gut)}
+.end{display:grid;grid-template-columns:7fr 6fr;gap:clamp(30px,5vw,90px);margin-top:clamp(30px,4.4vw,72px)}
+.nums a{display:block;padding:14px 0 16px;border-bottom:1px solid oklch(.965 .006 80/.3);text-decoration:none}
+.nums a span{display:block;font-weight:500;line-height:1.3}
+.nums a b{display:block;font:700 clamp(2.5rem,6.3vw,6.4rem)/1 var(--h);letter-spacing:-.045em;color:var(--lamp);white-space:nowrap}
+.nums a.pick span:after{content:" (the side you picked)"}
+@media (hover:hover){.nums a:hover b{text-decoration:underline;text-decoration-thickness:3px}}
+.end label{display:block;font-weight:600;margin-bottom:16px}
+.end input,.end textarea{display:block;width:100%;margin-top:6px;min-height:54px;padding:12px 14px;border:0;border-radius:3px;background:var(--pale);color:var(--ink);font:400 1.125rem/1.45 var(--b);caret-color:var(--red)}
+.end textarea{min-height:128px;resize:vertical}
+.end form .btn{width:100%;min-height:60px}
+.note{margin-top:14px;min-height:1.6em;font-weight:500}
+#estimate :focus-visible{outline-color:var(--lamp)}
+@media (max-width:900px){.eve{grid-template-columns:1fr;gap:22px}.eve h2,.eve p{padding:0 var(--gut)}.eve p{margin-top:0}.end{grid-template-columns:1fr}.nums a b{font-size:clamp(2.5rem,12.2vw,6rem)}}
+</style>
+<link rel="canonical" href="https://foresight-productions.github.io/fp-demo-allseasons/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","GeneralContractor"],"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business","name":"All Seasons Contracting, Inc.","description":"Paver patios, driveways, walkways and retaining walls in the Yakima and Kittitas Valleys since 1994. Size up your project, then ask for a free estimate.","url":"https://www.aschardscape.com/","telephone":"+1-509-469-4868","image":"https://foresight-productions.github.io/fp-demo-allseasons/assets/og.jpg","foundingDate":"1994","areaServed":[{"@type":"City","name":"Yakima","geo":{"@type":"GeoCoordinates","latitude":46.6021,"longitude":-120.5059}},{"@type":"City","name":"Ellensburg","geo":{"@type":"GeoCoordinates","latitude":46.9965,"longitude":-120.5478}},"Yakima Valley","Kittitas Valley"],"sameAs":["https://www.bbb.org/us/wa/ellensburg/profile/hardscaping/all-seasons-contracting-inc-1296-25001340"],"employee":[{"@type":"Person","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#person-1","name":"Rodney Hubbard"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-1"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-2"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-3"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-4"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-5"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-6"}}]},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-1","name":"Paver and flagstone patios","description":"Interlocking paver and sand set flagstone patios and pool decks.","url":"https://foresight-productions.github.io/fp-demo-allseasons/patios/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-2","name":"Paver driveways","description":"Interlocking paver driveways with borders and set-in patterns.","url":"https://foresight-productions.github.io/fp-demo-allseasons/driveways/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-3","name":"Walkways and steps","description":"Paver paths, front steps and garden stairs.","url":"https://foresight-productions.github.io/fp-demo-allseasons/walkways/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-4","name":"Retaining walls","description":"Segmental retaining walls, decorative walls and pillars.","url":"https://foresight-productions.github.io/fp-demo-allseasons/walls/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-5","name":"Fire pits, lights and water features","description":"Hardscape accents built with the patio or wall.","url":"https://foresight-productions.github.io/fp-demo-allseasons/fire-pits/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#service-6","name":"Commercial hardscape","description":"Streets, plazas and hardscape features for businesses and municipalities.","url":"https://foresight-productions.github.io/fp-demo-allseasons/commercial/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"WebSite","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#website","url":"https://foresight-productions.github.io/fp-demo-allseasons/","name":"All Seasons Contracting, Inc.","publisher":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"WebPage","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#page","url":"https://foresight-productions.github.io/fp-demo-allseasons/","name":"All Seasons Contracting | Pavers, Patios and Walls, Yakima and Ellensburg","description":"Paver patios, driveways, walkways and retaining walls in the Yakima and Kittitas Valleys since 1994. Size up your project, then ask for a free estimate.","isPartOf":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#website"},"about":{"@id":"https://foresight-productions.github.io/fp-demo-allseasons/#business"}},{"@type":"FAQPage","@id":"https://foresight-productions.github.io/fp-demo-allseasons/#questions","mainEntity":[{"@type":"Question","name":"Is the estimate really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Call us or send the form for a free, no-obligation estimate of your outdoor project."}},{"@type":"Question","name":"Which number should I call?","acceptedAnswer":{"@type":"Answer","text":"On the Yakima side, call (509) 469-4868. On the Ellensburg side, call (509) 968-9310. Both reach All Seasons Contracting."}},{"@type":"Question","name":"What do you install?","acceptedAnswer":{"@type":"Answer","text":"Concrete interlocking pavers, sand set flagstone patios and segmental retaining walls. That covers driveways, patios, stairs, walkways, walls and commercial paving."}},{"@type":"Question","name":"Can one paver be replaced later?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. Interlocking pavers sit in sand and are not glued into one slab, so a stained or broken one can be lifted out and another set in its place."}},{"@type":"Question","name":"Can you add lights or a fire pit?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build low voltage outdoor lighting, stone pillar lights and mailboxes, fire pits, raised garden beds and custom water features."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to sizing your project</a>
+<nav id="nav" aria-label="Main">
+ <a class="mark" href="#top"><img src="assets/logo.png" width="284" height="91" alt="All Seasons Contracting, Inc. Hardscape Specialists"></a>
+ <button class="nav-toggle" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span><span></span></button>
+ <div class="nav-links" id="links">
+  <a class="y" href="#plan">Size it up</a><a class="y" href="#work">Our work</a><a class="x" href="about/">About us</a><a class="x" href="#ask">Questions</a>
+  <a class="tel a" href="tel:+15094694868">Yakima <b>(509) 469-4868</b></a><a class="tel" href="tel:+15099689310">Ellensburg <b>(509) 968-9310</b></a>
+ </div>
+</nav>
+<main>
+<section id="top" aria-label="All Seasons Contracting">
+ <div class="stage">
+  <h1><span>Patios, driveways and walls, laid one stone at a time.</span></h1>
+  <canvas id="lay" role="img" aria-label="Pavers are laid one at a time until they show a finished terrace with a lit fire pit, then the same floor at dusk with lights in a low wall"></canvas>
+  <picture class="pic" id="day"><source type="image/avif" srcset="assets/terrace-480.avif 480w, assets/terrace-800.avif 800w, assets/terrace-1200.avif 1200w, assets/terrace-2048.avif 2048w" sizes="(max-aspect-ratio:1/1) 620px, 90vw"><img src="assets/terrace-1200.webp" width="2048" height="1536" alt="Paver terrace seen from above, with a charcoal border, two steps, four chairs and a lit fire pit"></picture>
+  <div class="panel">
+   <p>All Seasons Contracting. Central Washington&rsquo;s hardscape specialists since 1994, in the Yakima and Kittitas Valleys.</p>
+   <div class="act"><a class="btn" href="#plan">Size up my project</a></div>
+  </div>
+  <picture class="pic" id="eve"><source type="image/avif" srcset="assets/dusk-800.avif"><img src="assets/dusk-800.webp" width="800" height="533" loading="lazy" alt="A finished job at dusk: a large paver patio with lights set into a low wall, a fire pit, and cattle in the field behind"></picture>
+  <div class="night"><h2>Stay out past dark.</h2><p>Low voltage lights and fire pits go in with the stone.</p></div>
+ </div>
+</section>
+
+<section id="plan" aria-labelledby="plan-h">
+ <h2 id="plan-h">What are we laying?</h2>
+ <p>Pick the job, drag it to about the right size and choose a color. A rough guess is plenty. It fills in the first line of your estimate request.</p>
+ <div class="kit">
+  <div id="kit" role="group" aria-label="Size up a project">
+   <fieldset><legend>The job</legend><div class="set">
+    <label><input type="radio" name="job" value="patio" checked>Patio</label><label><input type="radio" name="job" value="drive">Driveway</label><label><input type="radio" name="job" value="walk">Walkway</label><label><input type="radio" name="job" value="wall">Wall</label><label><input type="radio" name="job" value="steps">Steps</label></div></fieldset>
+   <div class="dims"><label><span><i id="n1" style="font-style:normal">Wide</i> <b id="v1">16 ft</b></span><input id="d1" type="range" min="6" max="40" value="16"></label><label><span><i id="n2" style="font-style:normal">Deep</i> <b id="v2">12 ft</b></span><input id="d2" type="range" min="6" max="40" value="12"></label></div>
+   <fieldset><legend>The color</legend><div class="set">
+    <label><input type="radio" name="color" value="red" checked><span class="sw" style="background:oklch(.50 .085 28)"></span>Reds</label><label><input type="radio" name="color" value="buff"><span class="sw" style="background:oklch(.76 .055 62)"></span>Buffs</label><label><input type="radio" name="color" value="gray"><span class="sw" style="background:oklch(.66 .012 255)"></span>Grays</label></div></fieldset>
+   <fieldset><legend>Closer to</legend><div class="set">
+    <label><input type="radio" name="side" value="Yakima">Yakima</label><label><input type="radio" name="side" value="Ellensburg">Ellensburg</label></div></fieldset>
+  </div>
+  <div>
+   <div class="table"><canvas id="draw" role="img" aria-label="Plan of the project drawn to scale in pavers"></canvas><figure><picture id="like"><source type="image/avif" srcset="assets/patio-red-480.avif 480w, assets/patio-red-800.avif 800w" sizes="(max-width:900px) 42vw, 24vw"><img src="assets/patio-red-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Red blend paver patio under a timber pergola"></picture></figure></div>
+   <div class="tell"><p id="read" aria-live="polite"><strong>16 by 12 foot patio</strong>192 square feet. That is about 864 pavers if each one is 4 by 8 inches, drawn here to scale. The photo is one of our own jobs.</p><a class="btn" id="use" href="#form">Ask for this one</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+ <h2 id="work-h">Six kinds of work. Tap the one you need.</h2>
+ <div class="lock" id="lock">
+  <a class="n r" href="patios/" style="--d:1/1/span 1/span 2;--m:1/1/span 1/span 2">Patios</a>
+  <a class="n b" href="driveways/" style="--d:1/5/span 1/span 2;--m:2/2/span 1/span 2">Driveways</a>
+  <a class="n g" href="walkways/" style="--d:2/2/span 1/span 2;--m:3/3/span 1/span 2">Walkways and steps</a>
+  <a class="n s" href="walls/" style="--d:2/6/span 1/span 2;--m:5/1/span 1/span 2">Walls</a>
+  <a class="n r" href="fire-pits/" style="--d:3/3/span 1/span 2;--m:6/2/span 1/span 2">Fire pits and lights</a>
+  <a class="n b" href="commercial/" style="--d:3/7/span 1/span 2;--m:7/3/span 1/span 2">Commercial</a>
+  <a href="driveways/" tabindex="-1" style="--d:1/8/span 2/span 1;--m:1/4/span 2/span 1"><picture><source type="image/avif" srcset="assets/long-drive-480.avif 480w, assets/long-drive-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/long-drive-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Long buff paver drive curving past lawns"></picture></a>
+  <a href="patios/" tabindex="-1" style="--d:2/1/span 2/span 1;--m:2/1/span 2/span 1"><picture><source type="image/avif" srcset="assets/pergola-480.avif 480w, assets/pergola-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/pergola-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Paver patio under a white pergola with table and flowers" style="object-position:48% 50%"></picture></a>
+  <a href="walkways/" tabindex="-1" style="--d:1/4/span 2/span 1;--m:3/2/span 2/span 1"><picture><source type="image/avif" srcset="assets/walk-gray-480.avif 480w, assets/walk-gray-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/walk-gray-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Gray paver steps climbing between boulders"></picture></a>
+  <a href="walls/" tabindex="-1" style="--d:2/5/span 2/span 1;--m:4/3/span 2/span 1"><picture><source type="image/avif" srcset="assets/wall-red-480.avif 480w, assets/wall-red-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/wall-red-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Red blend wall and pillar with a warm light" style="object-position:44% 50%"></picture></a>
+  <a href="fire-pits/" tabindex="-1" style="--d:3/2/span 2/span 1;--m:5/4/span 2/span 1"><picture><source type="image/avif" srcset="assets/lamps-480.avif 480w, assets/lamps-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/lamps-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Warm lights set into a paver wall at sunset" style="object-position:83% 50%"></picture></a>
+  <a href="commercial/" tabindex="-1" style="--d:3/6/span 2/span 1;--m:6/1/span 2/span 1"><picture><source type="image/avif" srcset="assets/winery-480.avif 480w, assets/winery-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/winery-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Paver terrace with iron tables beside a rock garden" style="object-position:92% 50%"></picture></a>
+  <a href="patios/" tabindex="-1" style="--d:4/4/span 1/span 2;--m:7/2/span 2/span 1"><picture><source type="image/avif" srcset="assets/pool-480.avif 480w, assets/pool-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/pool-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Paver pool deck with hills behind" style="object-position:40% 60%"></picture></a>
+  <a href="patios/" tabindex="-1" style="--d:1/3/span 1/span 1;--m:1/3/span 1/span 1"><picture><source type="image/avif" srcset="assets/lavender-480.avif 480w, assets/lavender-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/lavender-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Close view of buff and gray pavers beside lavender"></picture></a>
+  <a href="driveways/" tabindex="-1" style="--d:1/7/span 1/span 1;--m:4/1/span 1/span 1"><picture><source type="image/avif" srcset="assets/loop-480.avif 480w, assets/loop-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/loop-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Paver drive looping around a lawn island"></picture></a>
+  <a href="walkways/" tabindex="-1" style="--d:4/1/span 1/span 1;--m:4/4/span 1/span 1"><picture><source type="image/avif" srcset="assets/steps-red-480.avif 480w, assets/steps-red-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/steps-red-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Curved steps to a wood front door"></picture></a>
+  <a href="fire-pits/" tabindex="-1" style="--d:4/3/span 1/span 1;--m:8/1/span 1/span 1"><picture><source type="image/avif" srcset="assets/fire-square-480.avif 480w, assets/fire-square-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/fire-square-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Square fire pit with a fire burning" style="object-position:52% 30%"></picture></a>
+  <a href="walls/" tabindex="-1" style="--d:4/7/span 1/span 1;--m:8/3/span 1/span 1"><picture><source type="image/avif" srcset="assets/wall-buff-480.avif 480w, assets/wall-buff-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/wall-buff-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Wall fountain between two pillars"></picture></a>
+  <a href="commercial/" tabindex="-1" style="--d:4/8/span 1/span 1;--m:8/4/span 1/span 1"><picture><source type="image/avif" srcset="assets/pond-480.avif 480w, assets/pond-800.avif 800w" sizes="(max-width:768px) 50vw, 26vw"><img src="assets/pond-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Round paver overlook beside a pond"></picture></a>
+ </div>
+</section>
+
+<section id="who" aria-labelledby="who-h">
+ <h2 id="who-h">Know who you&rsquo;re hiring.</h2>
+ <div class="who">
+  <div class="rod"><img src="assets/rodney.jpg" width="153" height="213" loading="lazy" decoding="async" alt="Rodney Hubbard of All Seasons Contracting in a company shirt"><p><strong>Rodney Hubbard</strong><br>All Seasons Contracting</p></div>
+  <div><dl>
+   <dt>1994</dt><dd>Hardscape in Central Washington since then, for homes, businesses and towns.</dd>
+   <dt>2009</dt><dd>ICPI certified installer ever since, and re-certified every two years. Ask to see the card.</dd>
+   <dt>Covered</dt><dd>Licensed, bonded and insured.</dd>
+   <dt>Start to finish</dt><dd>With you from the first design to the end of the project.</dd>
+  </dl><a class="go" href="about/">What the certification means</a></div>
+ </div>
+</section>
+
+<section id="ask" aria-labelledby="ask-h">
+ <h2 id="ask-h">Asked before the first stone.</h2>
+ <div>
+  <details class="qa"><summary>Is the estimate really free?</summary><p>Yes. Call us or send the form for a free, no-obligation estimate of your outdoor project.</p></details>
+  <details class="qa"><summary>Which number should I call?</summary><p>On the Yakima side, call (509) 469-4868. On the Ellensburg side, call (509) 968-9310. Both reach All Seasons Contracting.</p></details>
+  <details class="qa"><summary>What do you install?</summary><p>Concrete interlocking pavers, sand set flagstone patios and segmental retaining walls. That covers driveways, patios, stairs, walkways, walls and commercial paving.</p></details>
+  <details class="qa"><summary>Can one paver be replaced later?</summary><p>Usually, yes. Interlocking pavers sit in sand and are not glued into one slab, so a stained or broken one can be lifted out and another set in its place.</p></details>
+  <details class="qa"><summary>Can you add lights or a fire pit?</summary><p>Yes. We build low voltage outdoor lighting, stone pillar lights and mailboxes, fire pits, raised garden beds and custom water features.</p></details>
+ </div>
+</section>
+
+<section id="estimate" aria-labelledby="est-h">
+ <div class="eve"><picture><source type="image/avif" srcset="assets/lamps-480.avif 480w, assets/lamps-800.avif 800w" sizes="(max-width:900px) 100vw, 800px"><img src="assets/lamps-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Sunset over a curved paver wall with warm lights set into the stone and roses above it"></picture>
+ <h2 id="est-h">Your turn to lay the first one.</h2></div>
+ <div class="end">
+  <div class="nums">
+   <a href="tel:+15094694868" data-side="Yakima"><span>Yakima</span><b>(509) 469-4868</b></a>
+   <a href="tel:+15099689310" data-side="Ellensburg"><span>Ellensburg</span><b>(509) 968-9310</b></a>
+   <p style="margin-top:18px;max-width:30em">&ldquo;Call us today for a FREE no-obligation estimate of your next outdoor home improvement project!&rdquo;</p>
+  </div>
+  <form id="form" novalidate>
+   <label>What should we lay?<textarea name="what" id="what" rows="4"></textarea></label>
+   <label>Your name<input name="name" autocomplete="name"></label>
+   <label>Your phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <button class="btn" type="submit">Ask for my free estimate</button>
+   <p class="note" id="note" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+<footer><span>All Seasons Contracting, Inc. Yakima and Ellensburg, Washington.</span><a href="#top">Back to the first stone</a></footer>
+<div class="bar off" id="bar"><a href="tel:+15094694868">Call Yakima</a><a href="tel:+15099689310">Call Ellensburg</a><a href="#form">Free estimate</a></div>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="assets/page.js"></script><script defer src="assets/lay.js"></script><script defer src="assets/plan.js"></script>
+</body>
+</html>
